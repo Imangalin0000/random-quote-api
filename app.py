@@ -1,8 +1,10 @@
 import os
 import random
 from flask import Flask, jsonify
+from metrics import add_metrics
 
 app = Flask(__name__)
+add_metrics(app)
 GREETING = os.environ.get("GREETING", "Welcome")
 
 QUOTES = [
